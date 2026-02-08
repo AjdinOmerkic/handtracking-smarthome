@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hand gesture light control</title>
+  <base href="./">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Hand gesture light control</h1>
+      <p class="subtitle">Hold <strong>pinky up</strong> to turn on · Hold <strong>peace sign</strong> to turn off</p>
+    </header>
+
+    <main>
+      <div class="camera-section">
+        <div class="video-wrap">
+          <video id="video" playsinline></video>
+          <canvas id="output"></canvas>
+        </div>
+        <div class="status" id="status">Starting camera…</div>
+        <div class="gesture-feedback" id="gestureFeedback"></div>
+      </div>
+
+      <aside class="settings">
+        <h2>Webhook URLs</h2>
+        <p class="hint">When the gesture is held ~1s, a request is sent to your relay. Use your ESP's IP (see Serial Monitor). Same Wi‑Fi required.</p>
+        <label>
+          <span>Light ON</span>
+          <input type="url" id="webhookOn" placeholder="http://192.168.0.22/on" value="http://192.168.0.22/on">
+        </label>
+        <label>
+          <span>Light OFF</span>
+          <input type="url" id="webhookOff" placeholder="http://192.168.0.22/off" value="http://192.168.0.22/off">
+        </label>
+        <button type="button" id="saveUrls">Save URLs</button>
+        <p id="saveMessage" class="save-message"></p>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

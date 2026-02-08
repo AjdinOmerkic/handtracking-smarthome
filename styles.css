@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #1a1b26;
+  color: #c0caf5;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+  color: #7aa2f7;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #a9b1d6;
+}
+
+.subtitle strong {
+  color: #9ece6a;
+}
+
+main {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 700px) {
+  main {
+    grid-template-columns: 1fr 280px;
+  }
+}
+
+.camera-section {
+  background: #24283b;
+  border-radius: 12px;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.video-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #16161e;
+  aspect-ratio: 4/3;
+  max-height: 60vh;
+}
+
+.video-wrap video,
+.video-wrap canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-wrap canvas {
+  pointer-events: none;
+}
+
+.status {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #a9b1d6;
+}
+
+.gesture-feedback {
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.gesture-feedback.holding {
+  color: #e0af68;
+}
+
+.gesture-feedback.sending,
+.gesture-feedback.sent {
+  color: #9ece6a;
+}
+
+.gesture-feedback.error {
+  color: #f7768e;
+}
+
+.settings {
+  background: #24283b;
+  border-radius: 12px;
+  padding: 1.25rem;
+  height: fit-content;
+}
+
+.settings h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: #7aa2f7;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #a9b1d6;
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+.settings label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.settings label span {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+  color: #a9b1d6;
+}
+
+.settings input {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.85rem;
+  border: 1px solid #414868;
+  border-radius: 6px;
+  background: #16161e;
+  color: #c0caf5;
+}
+
+.settings input::placeholder {
+  color: #565f89;
+}
+
+.settings input:focus {
+  outline: none;
+  border-color: #7aa2f7;
+}
+
+.settings button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1a1b26;
+  background: #7aa2f7;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.settings button:hover {
+  background: #89b4fa;
+}
+
+.save-message {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #9ece6a;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.save-message.visible {
+  opacity: 1;
+}
